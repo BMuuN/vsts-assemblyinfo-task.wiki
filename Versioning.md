@@ -8,10 +8,10 @@ major.minor.build.revision
 ```
 For example:  
 ```
-1.0[.0]
-1.0[.0.0]
-2016.12[.31]
-2016.12[.31.1]
+1.0[.31]
+1.0[.31.1]
+2016.12[.42]
+2016.12[.42.1]
 ```
 There are several ways to configure the task to transform your build version numbers: -
 
@@ -20,19 +20,28 @@ To use the build definition date transforms `$(date:yyyy)` and revision number `
 ```
 $(Build.DefinitionName)_$(date:yyyy).$(date:MM).$(date:dd)$(Rev:.r)
 ```
-For SemVer support use: `1.0.$(Rev:r)`  
-Now click the Tasks tab, select the Assembly Info task and set the Version Number to: `$(Build.BuildNumber)`
+For SemVer support use: `1.0.$(Rev:r)`
+
+Now click the `Tasks` tab, select the `Assembly Info` task and set the Version Number to: `$(Build.BuildNumber)`  
+This will result in the `$(Build.BuildNumber)` being set to `Assembly_Info_2018.05.17.5`.
+
+The Assembly Info task will extract the build number `2018.05.17.5` from the `$(Build.BuildNumber)` and apply it to the `AssemblyInfo.*` file.
 
 ## Build Id
-If you wish to specify the major and minor numbers from the task the following options are available:
-Using the Build Id: 1.0.$(Build.BuildId)
+An alternative to specifying the version number within the `Build number format` is to specify the version number directly within the task.
+
+This method allows you to specify the `major.minor` version directly on the task itself.  To achieve this result, from the `Assembly Info` task set the version number to: `1.0.$(Build.BuildId)`
+
+The `$(Build.BuildId)` will generate a unique number on each build and ensures a unique patch/revision number is used on each build.
 
 ## Wildcard Versioning
 The task supports wildcard versioning therefore it's possible to set you version numbers to the following:
-Using the Build Id: 1.*.*
-Using the Build Id: 1.2.*.*
+```
+1.*.*
+1.2.*.*
+```
 
-the build and revision numbers are calculated as follows:
+The build and revision numbers will be generated for each build and are calculated using the same algorithm as `msbuild` when it encounters a wildcard version number:
 
-The build number as number of days since 1/1/2000
-The release number as number of seconds since midnight divided by 2.
+The build number is calculated as the number of days since 1/1/2000.  
+The release number is calculated as the number of seconds since midnight divided by 2.
