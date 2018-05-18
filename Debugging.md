@@ -1,4 +1,4 @@
-To debug the task in your local environment ensure the following configuration is added to your `launch.json` file within Visual Studio Code `launch.json` config:
+To debug the task on your local environment ensure the following configuration is added to your `launch.json` file within Visual Studio Code:
 ```
 "configurations": [
     {
