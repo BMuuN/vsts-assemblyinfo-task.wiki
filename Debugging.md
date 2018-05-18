@@ -11,4 +11,4 @@ To debug the task on your local environment ensure the following configuration i
     },
 ]
 ```
-Once the configuration is added you can start debugging by clicking `Debug (Ctrl+Shift+D)` in the explorer view and then clicking the 'Start Debugging' button.
+Once the configuration is added you can start debugging by clicking `Debug (Ctrl+Shift+D)` in the explorer view and then clicking the `Start Debugging` button.
