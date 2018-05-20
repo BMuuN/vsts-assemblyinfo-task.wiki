@@ -45,3 +45,5 @@ The build and revision numbers will be generated for each build and are calculat
 
 The build number is calculated as the number of days since 1/1/2000.  
 The release number is calculated as the number of seconds since midnight divided by 2.
+
+> For additional explanation on versioning please see the following [Microsoft Doc](https://docs.microsoft.com/en-us/dotnet/framework/app-domains/assembly-versioning).
