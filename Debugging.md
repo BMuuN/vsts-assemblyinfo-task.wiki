@@ -1,9 +1,39 @@
-To debug the task on your local environment ensure the following configuration is added to your `launch.json` file:
+To debug the task on your local environment your `tasks.json` and `launch.json` will require specific config entries:
+
+## Tasks.json
+Ensure the following configuration is added to your `tasks.json` file:
 ```
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build TypeScript",
+            "command": "tsc",
+            "type": "shell",
+            "args": [
+                "-p",
+                "."
+            ],
+            "presentation": {
+                "reveal": "never"
+            },
+            "problemMatcher": "$tsc"
+        },
+        {
+            "type": "typescript",
+            "tsconfig": "tsconfig.json",
+            "problemMatcher": [
+                "$tsc"
+            ]
+        }
+    ]
+}
+```
+
+## Launch.json
+Ensure the following configuration is added to your `launch.json` file:
+```
+{
     "version": "0.2.0",
     "configurations": [
         {
@@ -77,7 +107,10 @@ To debug the task on your local environment ensure the following configuration i
     ]
 }
 ```
-Once the configuration has been added you can start debugging by clicking `Debug (Ctrl+Shift+D)` in the explorer view, selecting either `Launch Net Framework` or `Launch Net Core` and then clicking the `Start Debugging` button.
+Once the configuration has been added you can start debugging by:
+1) Clicking `Debug (Ctrl+Shift+D)` in the explorer view.
+1) Selecting either `Launch Net Framework` or `Launch Net Core`.
+1) Clicking the `Start Debugging` button.
 
 Task parameters and values are defined within the `.env` file found at the root of the repository.  Alter values for each parameter and place breakpoints within the script to debug different scenarios.
 
