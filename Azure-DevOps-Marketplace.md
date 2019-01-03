@@ -1,0 +1,2 @@
+[Marketplace](https://marketplace.visualstudio.com/items?itemName=bleddynrichards.Assembly-Info-Task)  
+[Review Details](https://marketplace.visualstudio.com/items?itemName=bleddynrichards.Assembly-Info-Task#review-details)
