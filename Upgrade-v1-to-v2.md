@@ -16,5 +16,21 @@ To ensure a smooth upgrade we recommend:
 
 ![Upgrade Disable Task Example](https://github.com/BMuuN/vsts-assemblyinfo-task/blob/master/wiki/img/Upgrade_Disable_Task_Example.png)
 
+## Source Files
+A [file matching pattern](https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/file-matching-patterns?view=vsts) is now required for all files listed within the **Source files** task parameter.  Files previously listed as the following: 
+```
+AssemblyInfo.cs
+AssemblyInfo.vb
+GlobalInfo.vb
+GlobalInfo.cs
+```
+must now be listed using a match pattern:
+```
+**\AssemblyInfo.cs
+**\AssemblyInfo.vb
+**\GlobalInfo.vb
+**\GlobalInfo.cs
+```
+
 ## Date and Time Formatting
 A new implementation of the date & time formatting has been implemented for the `Copyright` field.  Please see the dedicated [wiki page](https://github.com/BMuuN/vsts-assemblyinfo-task/wiki/Copyright) for further explanation.
