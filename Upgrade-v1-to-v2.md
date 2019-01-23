@@ -1,5 +1,5 @@
 # Introduction
-With the release of version 2 the extension has been re-written from the ground up using Node JS and includes a number of breaking changes.
+With the release of version 2 the extension has been re-written from the ground up using Node.js and includes a number of breaking changes.
 
 ## Task Split
 Version 1 consisted of a single task which set the assembly data for Net Core, Net Standard and Net Framework projects.  This approach proved difficult to maintain as the .Net Framework consists of different attributes compared with Net Core and Net Standard.  For this reason the extension was split into 2 separate tasks: `.Net Framework` and `.Net Core & .Net Standard`, this allows each tasks to perform a specific purpose and allows us to target specific values much easier.
