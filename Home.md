@@ -1,6 +1,8 @@
 # Introduction
 Welcome to the Azure DevOps [Assembly Info](https://marketplace.visualstudio.com/items?itemName=bleddynrichards.Assembly-Info-Task) wiki.
 
-This wiki contains information to help configure the extension for your build pipeline and also how you can get started debugging the extension on your local machine.
+This wiki contains information to help [configure](https://github.com/BMuuN/vsts-assemblyinfo-task/wiki/Task-Parameters-Example) the extension for your build pipeline and also how you can get started [debugging](https://github.com/BMuuN/vsts-assemblyinfo-task/wiki/Debugging) the extension on your local machine.
 
-Please see the navigation menu on the right hand side of this page to get started.
+If you are having difficulty with the extension please see the [troubleshooting](https://github.com/BMuuN/vsts-assemblyinfo-task/wiki/Troubleshooting) page.
+
+For further information please see the navigation menu on the right hand side of this page ➡️
