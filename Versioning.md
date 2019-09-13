@@ -16,9 +16,9 @@ For example:
 There are several ways to configure the extension to transform your build version numbers: -
 
 ## Build Number
-To use the build definition date transforms `$(date:yyyy)` and revision number `$(Rev:r)` your version format must be specified from the `Build number format` on the `General` tab of the build definition.  To achieve this result set the `Build number format` to:  
+To use the build definition date transforms `$(date:YYYY)` and revision number `$(Rev:r)` your version format must be specified from the `Build number format` on the `General` tab of the build definition.  To achieve this result set the `Build number format` to:  
 ```
-$(Build.DefinitionName)_$(date:yyyy).$(date:MM).$(date:dd)$(Rev:.r)
+$(Build.DefinitionName)_$(date:YYYY).$(date:MM).$(date:DD)$(Rev:.r)
 ```
 For SemVer support use: `1.0.$(Rev:r)`
 
