@@ -1,4 +1,3 @@
-# Introduction
 The tables below lists all attributes each tasks is configured to replace.
 
 ## Net Core
