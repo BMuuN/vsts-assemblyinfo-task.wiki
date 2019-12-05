@@ -33,4 +33,4 @@ must now be listed using a match pattern:
 ```
 
 ## Date and Time Formatting
-A new implementation of the date & time formatting has been implemented for the `Copyright` field.  Please see the dedicated [wiki page](https://github.com/BMuuN/vsts-assemblyinfo-task/wiki/Copyright) for further explanation.
+A new implementation of the date & time formatting has been implemented.  Please see the dedicated [wiki page](https://github.com/BMuuN/vsts-assemblyinfo-task/wiki/Date-&-Time-Format) for further explanation.
