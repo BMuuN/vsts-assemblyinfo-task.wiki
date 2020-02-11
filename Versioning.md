@@ -57,3 +57,28 @@ This will result in the build number `BuildDefinitionName_2018.05.17.5` being pa
 
 > Due to the `Assembly File Version` and `Assembly Version` fields only allowing numeric values in the format `digit.digit[.digit][.digit]` the version number is extracted however this is only true for these fields!  
 The `Package Version` and `Informational Version` fields allow string values therefore the entire build number format (`BuildDefinitionName_2018.05.17.5`) is used for these fields.
+
+## Additional Options
+Don't forget all version numbers are available as [output variables](https://github.com/BMuuN/vsts-assemblyinfo-task/wiki/Output-Variables) to use in subsequent tasks on your pipelines.
+
+You can also use [date transformations](https://github.com/BMuuN/vsts-assemblyinfo-task/wiki/Date-&-Time-Format#version-2) to use any part of a date within your versioning.
+
+If you want to extract any part of a version number you could add a PowerShell task to extract the values from the output variables:
+
+```
+[string[]]$versionNumbers = "1990.03.7346.28299".Split('.',[System.StringSplitOptions]::RemoveEmptyEntries)
+
+Write-Host "Major: $($versionNumbers[0])"
+Write-Host "Minor: $($versionNumbers[1])"
+Write-Host "Patch: $($versionNumbers[2])"
+Write-Host "Revision: $($versionNumbers[3])" 
+```
+
+If you wish to store these values as variables on the pipeline to use in subsequent tasks you can use the following:
+
+```
+Write-Host "##vso[task.setvariable variable=MajorVersionNumber]$($versionNumbers[0])"
+Write-Host "##vso[task.setvariable variable=MinorVersionNumber]$($versionNumbers[1])"
+Write-Host "##vso[task.setvariable variable=PatchVersionNumber]$($versionNumbers[2])"
+Write-Host "##vso[task.setvariable variable=RevisionVersionNumber]$($versionNumbers[3])"
+```
