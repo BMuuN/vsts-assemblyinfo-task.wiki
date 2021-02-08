@@ -13,7 +13,7 @@ Now that all the modules have been installed and our environment is configured w
 1) Selecting either `Launch Net Framework` or `Launch Net Core`.
 1) Clicking the `Start Debugging` button.
 
-Task parameters and values are defined within the `.env` file found at the root of the repository.  Alter values for each parameter and place breakpoints within the script to debug different scenarios.
+Task parameters are defined within the `.env` files found within the `/config` directory at the root of the repository.
 
 > See the VS Code repository for additional launch recipes:  
 https://github.com/Microsoft/vscode-recipes/tree/master/debugging-mocha-tests
@@ -59,8 +59,8 @@ Ensure the following configuration is added to your `launch.json` file:
             "request": "launch",
             "name": "Launch Net Framework",
             "protocol": "inspector",
-            "envFile": "${workspaceFolder}/.env",
-            "args": [ "./src/NetFramework/index.ts" ],
+            "envFile": "${workspaceFolder}/config/netframework.env",
+            "args": [ "./src/netframework/index.ts" ],
             "cwd": "${workspaceRoot}",
             "runtimeArgs": [ "-r", "ts-node/register" ],
             "internalConsoleOptions": "openOnSessionStart"
@@ -70,8 +70,8 @@ Ensure the following configuration is added to your `launch.json` file:
             "request": "launch",
             "name": "Launch Net Core",
             "protocol": "inspector",
-            "envFile": "${workspaceFolder}/.env",
-            "args": [ "./src/NetCore/index.ts" ],
+            "envFile": "${workspaceFolder}/config/netcore.env",
+            "args": [ "./src/netcore/index.ts" ],
             "cwd": "${workspaceRoot}",
             "runtimeArgs": [ "-r", "ts-node/register" ],
             "internalConsoleOptions": "openOnSessionStart"
@@ -79,49 +79,18 @@ Ensure the following configuration is added to your `launch.json` file:
         {
             "type": "node",
             "request": "launch",
-            "name": "Mocha All",
+            "name": "Mocha .Net Core",
             "program": "${workspaceFolder}/node_modules/mocha/bin/_mocha",
             "args": [
-                "-r",
-                "ts-node/register",
-                "--timeout",
-                "999999",
-                "--colors",
-                "${workspaceFolder}/tests"
+                "--require", "ts-node/register",
+                "--timeout", "999999",
+                "--colors", "--recursive",
+                "${workspaceFolder}\\src\\netcore\\tests\\_suite.ts"
             ],
             "console": "integratedTerminal",
             "internalConsoleOptions": "neverOpen",
             "protocol": "inspector"
-        },
-        {
-            "type": "node",
-            "request": "launch",
-            "name": "Mocha Current File",
-            "program": "${workspaceFolder}/node_modules/mocha/bin/_mocha",
-            "args": [
-                "-r",
-                "ts-node/register",
-                "--timeout",
-                "999999",
-                "--colors",
-                "${file}"
-            ],
-            "console": "integratedTerminal",
-            "internalConsoleOptions": "neverOpen",
-            "protocol": "inspector"
-        },
-        {
-            "type": "node",
-            "request": "launch",
-            "name": "Launch Current File",
-            "protocol": "inspector",
-            "envFile": "${workspaceFolder}/.env",
-            "args": [ "${relativeFile}" ],
-            "cwd": "${workspaceRoot}",
-            "runtimeArgs": [ "-r", "ts-node/register" ],
-            "sourceMaps": true,
-            "internalConsoleOptions": "openOnSessionStart"
-        },
+        }
     ]
 }
 ```
