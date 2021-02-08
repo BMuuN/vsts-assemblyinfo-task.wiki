@@ -6,4 +6,4 @@ AssemblyInfo.InformationalVersion
 AssemblyInfo.PackageVersion
 ```
 
-> Please note `AssemblyInfo.PackageVersion` is only available on v2 for the .Net Core & .Net Standard task.
+> Please note `AssemblyInfo.PackageVersion` is only available from v2 of the .Net Core & .Net Standard task.
