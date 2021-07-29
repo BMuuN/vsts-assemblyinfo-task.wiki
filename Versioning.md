@@ -41,7 +41,7 @@ The build number is calculated as the number of days since 1/1/2000.
 The revision number is calculated as the number of seconds since midnight divided by 2.
 
 ## Build Revision
-To use the build revision number `$(Rev:r)` in the version number we must utalise the `Build number format` on the `General` tab of the build definition.
+To use the build revision number `$(Rev:r)` in the version number we must utilise the `Build number format` on the `Options` tab of the build pipeline definition.
 
 > The revision number variable `$(Rev:r)` will only work from the `Build number format` field.
 
