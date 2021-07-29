@@ -41,11 +41,11 @@ The build number is calculated as the number of days since 1/1/2000.
 The revision number is calculated as the number of seconds since midnight divided by 2.
 
 ## Build Revision
-To use the build revision number `$(Rev:r)` in the version number we must utilise the `Build number format` on the `Options` tab of the build pipeline definition.
+To use the build revision number `$(Rev:r)` in the version number we must edit the build pipeline and set the `Build number format` on the `Options` tab.
 
 > The revision number variable `$(Rev:r)` will only work from the `Build number format` field.
 
-To consume the revision number set the `Build number format` to:  
+To use the revision number set the `Build number format` to:  
 
 ```
 $(Build.DefinitionName)_$(date:YYYY).$(date:MM).$(date:DD).$(Rev:r)
@@ -53,10 +53,10 @@ $(Build.DefinitionName)_$(date:YYYY).$(date:MM).$(date:DD).$(Rev:r)
 
 Now click the `Tasks` tab, select the `Assembly Info` extension and set the `Version Number` to: `$(Build.BuildNumber)`. 
 
-This will result in the build number `BuildDefinitionName_2018.05.17.5` being passed to the extension where it will extract the build number `2018.05.17.5` and apply it to the `AssemblyInfo.*` file.
+This will result in the build number `BuildName_2018.05.17.5` being passed to the extension where it will extract the build number `2018.05.17.5` and apply it to the `AssemblyInfo.*` file.
 
 > Due to the `Assembly File Version` and `Assembly Version` fields only allowing numeric values in the format `digit.digit[.digit][.digit]` the version number is extracted however this is only true for these fields!  
-The `Package Version` and `Informational Version` fields allow string values therefore the entire build number format (`BuildDefinitionName_2018.05.17.5`) is used for these fields.
+The `Package Version` and `Informational Version` fields allow string values therefore the entire build number format (`BuildName_2018.05.17.5`) is used for these fields.
 
 ## Additional Options
 Don't forget all version numbers are available as [output variables](https://github.com/BMuuN/vsts-assemblyinfo-task/wiki/Output-Variables) to use in subsequent tasks on your pipelines.
