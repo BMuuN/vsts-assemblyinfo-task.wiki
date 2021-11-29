@@ -2,9 +2,6 @@
 Below are two examples which demonstrate how task parameters are configured.
 
 ## Net Core
-### Visual Designer
-![Net Core Task Parameters](https://github.com/BMuuN/vsts-assemblyinfo-task/blob/master/wiki/img/Task_Parameters_Net_Core.png)
-
 ### YAML
 ```yaml
 variables:
@@ -48,10 +45,10 @@ steps:
     AddBuildTag: 'v$(appVersion)'
 ```
 
-## Net Framework
 ### Visual Designer
-![Net Core Task Parameters](https://github.com/BMuuN/vsts-assemblyinfo-task/blob/master/wiki/img/Task_Parameters_Net_Framework.png)
+![Net Core Task Parameters](https://github.com/BMuuN/vsts-assemblyinfo-task/blob/master/wiki/img/Task_Parameters_Net_Core.png)
 
+## Net Framework
 ### YAML
 ```yaml
 variables:
@@ -83,3 +80,6 @@ steps:
     UpdateBuildNumber: '$(Build.DefinitionName)_$(appVersion)'
     AddBuildTag: 'v$(appVersion)'
 ```
+
+### Visual Designer
+![Net Core Task Parameters](https://github.com/BMuuN/vsts-assemblyinfo-task/blob/master/wiki/img/Task_Parameters_Net_Framework.png)
