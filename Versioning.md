@@ -24,7 +24,7 @@ For additional content on versioning please see the following [Microsoft Doc](ht
 ## Build Id
 It is possible to utilise [Azure DevOps predefined build variables](https://docs.microsoft.com/en-us/azure/devops/pipelines/build/variables) to generate a unique version number.
 
-Using the predefined build variable `Build.BuildId` we can set a unique id on our version numbers by setting the `Assembly Info` task version number to: `1.0.$(Build.BuildId)`.
+Using the predefined build variable `$(Build.BuildId)` we can set a unique id on our version numbers by setting any the task version number fields to: `1.0.$(Build.BuildId)`.
 
 This method allows us to control the `major.minor` version numbers with the revision/patch number being uniquely generated in our pipeline.
 
@@ -58,6 +58,25 @@ This will result in the build number `BuildName_2018.05.17.5` being passed to th
 > Due to the `Assembly File Version` and `Assembly Version` fields only allowing numeric values in the format `digit.digit[.digit][.digit]` the version number is extracted however this is only true for these fields!  
 The `Package Version` and `Informational Version` fields allow string values therefore the entire build number format (`BuildName_2018.05.17.5`) is used for these fields.
 
+## Keep Parts of Original Version
+Added in v3 was the ability to keep parts of the original version number.  The original version number is the version number set in your source code, for example let's say you have the following version numbers defined in either your .Net Core or .Net Framework projects:
+
+```
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <Version>4.17.0.0-beta5</Version>
+  </PropertyGroup>
+
+  ...
+
+[assembly: AssemblyVersion("4.17.0.0")]
+```
+
+If you wanted to keep the major & minor segments and only replace the build & revision segments we can use a hash `#` in the version numbering on the task:  `#.#.2.$(Build.BuildId)`.  Using a hash `#` will skip a segment and in our example will ensure only the build & revision segments are replaced.  Assuming the `$(Build.BuildId)` is 2859 this will result in the version number: `4.17.2.2859`.
+
+You can mix & match this approach with the wildcard versioning described above: `#.#.*.$(Build.BuildId)`.
+
 ## Additional Options
 Don't forget all version numbers are available as [output variables](https://github.com/BMuuN/vsts-assemblyinfo-task/wiki/Output-Variables) to use in subsequent tasks on your pipelines.
 
@@ -74,7 +93,7 @@ Write-Host "Patch: $($versionNumbers[2])"
 Write-Host "Revision: $($versionNumbers[3])" 
 ```
 
-If you wish to store these values as variables on the pipeline to use in subsequent tasks you can use the following:
+If you wish to store any of these version segments as variables on the pipeline to use in subsequent tasks you can use the following:
 
 ```
 Write-Host "##vso[task.setvariable variable=MajorVersionNumber]$($versionNumbers[0])"
