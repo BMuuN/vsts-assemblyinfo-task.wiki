@@ -9,6 +9,7 @@ variables:
 
 steps:
 - task: Assembly-Info-NetCore@3
+  name: 'AI'
   displayName: 'Set Assembly Metadata'
   inputs:
     Path: '$(Build.SourcesDirectory)'
@@ -56,6 +57,7 @@ variables:
 
 steps:
 - task: Assembly-Info-NetFramework@3
+  name: 'AI'
   displayName: 'Set Assembly Metadata'
   inputs:
     Path: '$(Build.SourcesDirectory)'
