@@ -2,7 +2,7 @@
 This article will guide you through debugging the extension on your local machine and talk you through all prerequisite steps required to get the extension running on your local machine.
 
 ## Prerequisites
-Please make sure all npm command are ran from a Git Bash terminal.
+Please make sure all commands are ran from a Git Bash terminal.
 
 ## Debugging
 Before you can dive in and begin debugging the extension there are a hand-full of tasks required to configure your local developer environment.
