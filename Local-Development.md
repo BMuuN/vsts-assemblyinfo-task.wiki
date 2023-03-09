@@ -28,7 +28,7 @@ https://github.com/Microsoft/vscode-recipes/tree/master/debugging-mocha-tests
 I'm slowly adding a suite of unit tests to the extension to ensure no breaking changes are added as we move forward with the development of the extension.  I'm hoping this area of the wiki will grow overtime but for now here are the small number of steps to execute the unit tests:
 
 ## Net Core
-There are a handful of unit tests written for the .Net Core task.  To run the tests execute the following npm command `npm run-script test:run`. This command is found in the `package.json` and will build the application and run the test suite.
+There are a handful of unit tests written for the .Net Core task.  To run the tests execute the following npm command `npm run-script test`. This command is found in the `package.json` and will build the application and run the test suite.
 
 Please note: - On first execution you will see the unit test "should succeed and print input task parameters" fail as this unit test is checking an absolute path.  Please amend the path in the test and alter the path in the `./src/netcore/tests/builders/request-model-builder.ts` model builder file.
 
