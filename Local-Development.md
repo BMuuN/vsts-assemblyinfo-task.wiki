@@ -1,10 +1,10 @@
 # Introduction
 This article will guide you through debugging the extension on your local machine and talk you through all prerequisite steps required to get the extension running on your local machine.
 
-## Prerequisites
+# Prerequisites
 Please make sure all commands are ran from a Git Bash terminal.
 
-## Debugging
+# Debugging
 Before you can dive in and begin debugging the extension there are a hand-full of tasks required to configure your local developer environment.
 
 1) Clone the repository to your local machine.
@@ -24,6 +24,26 @@ Task parameters are defined within the `.env` files found within the `/config` d
 > See the VS Code repository for additional launch recipes:  
 https://github.com/Microsoft/vscode-recipes/tree/master/debugging-mocha-tests
 
+# Testing
+I'm slowly adding a suite of unit tests to the extension to ensure no breaking changes are added as we move forward with the development of the extension.  I'm hoping this area of the wiki will grow overtime but for now here are the small number of steps to execute the unit tests:
+
+## Net Core
+There are a handful of unit tests written for the .Net Core task.  To run the tests execute the following npm command `npm run-script test:run`. This command is found in the `package.json` and will build the application and run the test suite.
+
+Please note: - On first execution you will see the unit test "should succeed and print input task parameters" fail as this unit test is checking an absolute path.  Please amend the path in the test and alter the path in the `./src/netcore/tests/builders/request-model-builder.ts` model builder file.
+
+> I know I need to come up with a better solution to this 🙈
+
+To debug the unit tests:
+1) From Visual Studio Code click `Debug (Ctrl+Shift+D)` in the explorer view.
+1) Selecting either `Mocha .Net Core`.
+1) Clicking the `Start Debugging` button.
+
+## Net Framework
+There are currently no unit tests for the .Net Framework task but this is something I'm hoping to address in the near future.
+
+# Appendix
+## VS Code Configuration Files
 ### Tasks.json
 Ensure the following configuration is added to your `tasks.json` file:
 ```
@@ -115,21 +135,3 @@ Ensure the following configuration is added to your `launch.json` file:
     ]
 }
 ```
-
-## Testing
-I'm slowly adding a suite of unit tests to the extension to ensure no breaking changes are added as we move forward with the development of the extension.  I'm hoping this area of the wiki will grow overtime but for now here are the small number of steps to execute the unit tests:
-
-### Net Core
-There are a handful of unit tests written for the .Net Core task.  To run the tests execute the following npm command `npm run-script test:run`. This command is found in the `package.json` and will build the application and run the test suite.
-
-Please note: - On first execution you will see the unit test "should succeed and print input task parameters" fail as this unit test is checking an absolute path.  Please amend the path in the test and alter the path in the `./src/netcore/tests/builders/request-model-builder.ts` model builder file.
-
-> I know I need to come up with a better solution to this 🙈
-
-To debug the unit tests:
-1) From Visual Studio Code click `Debug (Ctrl+Shift+D)` in the explorer view.
-1) Selecting either `Mocha .Net Core`.
-1) Clicking the `Start Debugging` button.
-
-### Net Framework
-There are currently no unit tests for the .Net Framework task but this is something I'm hoping to address in the near future.
