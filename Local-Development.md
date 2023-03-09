@@ -74,6 +74,21 @@ Ensure the following configuration is added to your `launch.json` file:
         {
             "type": "node",
             "request": "launch",
+            "name": "Mocha .Net Framework",
+            "program": "${workspaceFolder}/node_modules/mocha/bin/_mocha",
+            "args": [
+                "--require", "ts-node/register",
+                "--timeout", "999999",
+                "--colors", "--recursive",
+                "${workspaceFolder}\\src\\netframework\\tests\\index.ts"
+            ],
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "protocol": "inspector"
+        },
+        {
+            "type": "node",
+            "request": "launch",
             "name": "Launch .Net Core",
             "protocol": "inspector",
             "envFile": "${workspaceFolder}/config/netcore.env",
