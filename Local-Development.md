@@ -8,7 +8,7 @@ Please make sure all commands are ran from a Git Bash terminal.
 Before you can dive in and begin debugging the extension there are a hand-full of tasks required to configure your local developer environment.
 
 1) Clone the repository to your local machine.
-1) Edit `INPUT_PATH` in all the `*.env` files to point to your working directory.
+1) Edit `INPUT_PATH` in all the `config/*.env` files to point to your working directory.
 1) Ensure the `tasks.json` and `launch.json` configurations below exist in their respective files within the `.vscode` directory.
 1) Ensure the [TFS CLI](https://docs.microsoft.com/en-us/azure/devops/extend/get-started/node?view=azure-devops) is installed by running `npm install -g tfx-cli`
 1) Install all required npm modules by running `npm run-script initdev` 
