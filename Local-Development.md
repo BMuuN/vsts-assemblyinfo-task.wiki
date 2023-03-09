@@ -24,7 +24,7 @@ Task parameters are defined within the `.env` files found within the `/config` d
 > See the VS Code repository for additional launch recipes:  
 https://github.com/Microsoft/vscode-recipes/tree/master/debugging-mocha-tests
 
-# Testing
+# Unit Tests
 I'm slowly adding a suite of unit tests to the extension to ensure no breaking changes are added as we move forward with the development of the extension.  I'm hoping this area of the wiki will grow overtime but for now here are the small number of steps to execute the unit tests:
 
 ## Net Core
@@ -41,6 +41,11 @@ To debug the unit tests:
 
 ## Net Framework
 There are currently no unit tests for the .Net Framework task but this is something I'm hoping to address in the near future.
+
+# Running Tasks
+You can run the tasks by issuing one of the following commands.  All output will be logged to the terminal window:
+- `app:netframework` to run the .Net Framework task
+- `app:netcore` to run the .Net Core task
 
 # Appendix
 ## VS Code Configuration Files
